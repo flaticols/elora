@@ -9,3 +9,4 @@ docs/plans/
 *.vil
 *.png
 *.html
+!docs/layout/*.png

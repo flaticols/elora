@@ -5,8 +5,7 @@
 ZMK config for a [splitkb Halcyon Elora](https://splitkb.com/products/halcyon-elora) rev2
 with Halcyon wireless controllers, coin-cell batteries and the Halcyon dongle. Built on
 [splitkb/zmk-halcyon-config](https://github.com/splitkb/zmk-halcyon-config). Optimized
-for macOS with Helix/Zed and the [AeroSpace](https://github.com/nikitabobko/AeroSpace)
-window manager.
+for macOS with Neovim and the Rex terminal.
 
 The QMK firmware for the wired RP2040 controller is in the history before the switch to ZMK.
 
@@ -20,130 +19,56 @@ The QMK firmware for the wired RP2040 controller is in the history before the sw
 
 No Halcyon modules or soldered encoders are fitted.
 
-## Layer Access and Dual-Role Keys
+## Thumbs and Modifiers
 
-| Key | Location | Tap | Hold |
-|-----|----------|-----|------|
-| Tab / Fn | Far-left Q row | Tab | Fn layer |
-| Esc / Ctrl | Far-left home row | Escape | Left Control |
-| Fn | Outer left thumb | — | Fn layer |
-| Hyper / WM | Inner left thumb | One-shot Cmd+Ctrl+Alt+Shift | Ctrl+Alt (AeroSpace) |
-| Backspace / Symbols | Inner right thumb | Backspace | Symbols layer |
-| Space / Nav | Right thumb | Space | Nav layer |
-| Caps Word | Outer right thumb | Toggle Caps Word | — |
+No letter key doubles as a modifier. Modifiers sit on their own keys, and the Nav layer
+adds one-shot modifiers for combinations.
 
-The tapping term is 175 ms with a 120 ms quick-tap. Tab/Fn, Space and Backspace take
-their hold as soon as another key is pressed. Esc/Ctrl only becomes Ctrl together with
-a right-hand key, a thumb key, Tab/Fn, `[` or `]`, so a quick same-hand roll stays Esc.
+| Key | Location | Action |
+|-----|----------|--------|
+| Fn | Outer left thumb | Hold: Fn layer |
+| Num | Second left thumb | Hold: Num layer |
+| Enter | Middle left thumb | Enter |
+| Ctrl | Fourth left thumb | Control |
+| Nav | Inner left thumb | Hold: Nav layer |
+| Opt | Left inner key, next to B | Option |
+| Hyper | Right inner key, next to N | Tap: one-shot Cmd+Ctrl+Opt+Shift. Hold: Hyper |
+| Backspace / Symbols | Inner right thumb | Tap: Backspace. Hold: Symbols layer |
+| Space | Second right thumb | Space |
+| Cmd | Middle right thumb | Command |
+| Ctrl+Opt | Fourth right thumb | Control+Option |
+| Caps Word | Outer right thumb | Toggle Caps Word |
 
-Backspace uses a 300 ms quick-tap, measured from the first press to the second. One tap
-deletes one character. Press it again inside that window and hold, and Backspace stays
-down until release. A hold after the window is still the Symbols layer.
+Esc and Tab are plain keys. Backspace is the only key that decides between tap and
+hold: it holds after another key goes down, and a second press within 300 ms of the
+first repeats Backspace instead.
 
-The Hyper thumb is hold-preferred: any key pressed while it is down gets Ctrl+Alt, and
-only a clean tap arms Hyper for the next key (3 s). One-shot modifiers on
-the Nav layer also release after 3 s.
+**One-shot modifiers.** Hold Nav and tap A, S, D or F to arm Ctrl, Opt, Cmd or Shift
+for the next key. Taps stack, so A then D arms Ctrl+Cmd. Release Nav before the key
+you want modified, or keep Nav held to modify an arrow (Nav + D, then L, gives Cmd+→).
+An armed modifier releases after 3 s. Hyper's tap works the same way.
 
 ## Layout
 
-`·` means transparent (falls through to QWERTY); `×` means disabled.
+The diagrams come from [`docs/layout/elora-layout.skala`](docs/layout/elora-layout.skala);
+open it in [Skala](https://bjango.com/mac/skala/) and use *File → Build All* to re-export
+the PNGs.
 
-### Layer 0 — QWERTY
+![Layer 0 — QWERTY](docs/layout/layer-0-qwerty.png)
 
-```
-LEFT HALF                                                                           RIGHT HALF
-┌───────┬───────┬───────┬───────┬───────┬───────┐                                   ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│   `   │   1   │   2   │   3   │   4   │   5   │                                   │   6   │   7   │   8   │   9   │   0   │   =   │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│ Tab/Fn│   Q   │   W   │   E   │   R   │   T   │                                   │   Y   │   U   │   I   │   O   │   P   │  Del  │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│Esc/Ctl│   A   │   S   │   D   │   F   │   G   │                                   │   H   │   J   │   K   │   L   │   ;   │   '   │
-├───────┼───────┼───────┼───────┼───────┼───────┼───────┬───────┐   ┌───────┬───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-│ LShift│   Z   │   X   │   C   │   V   │   B   │   [   │   -   │   │   _   │   ]   │   N   │   M   │   ,   │   .   │   /   │ RShift│
-└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
-                        ┌───────┬───────┬───────┬───────┬───────┐   ┌───────┬───────┬───────┬───────┬───────┐
-                        │  Fn   │ LAlt  │ Enter │ LGui  │Hyp/WM │   │Bs/Sym │Sp/Nav │ RGui  │ LCtrl │CapsWd │
-                        └───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┘
-```
+![Layer 1 — Nav](docs/layout/layer-1-nav.png)
 
-### Layer 1 — Nav (hold Space)
+![Layer 2 — Symbols](docs/layout/layer-2-symbols.png)
 
-```
-LEFT HALF                                                                           RIGHT HALF
-┌───────┬───────┬───────┬───────┬───────┬───────┐                                   ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │                                   │   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │                                   │ Home  │PageDn │PageUp │  End  │ VolUp │  Del  │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ·   │ OS Gui│ OS Alt│ OS Ctl│ OS Sft│   ·   │                                   │ Left  │ Down  │  Up   │ Right │ VolDn │  Ins  │
-├───────┼───────┼───────┼───────┼───────┼───────┼───────┬───────┐   ┌───────┬───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-│   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │Scroll │   │   ·   │   ·   │ Pause │ Prev  │ Play  │ Next  │ Mute  │ PrtSc │
-└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
-                        ┌───────┬───────┬───────┬───────┬───────┐   ┌───────┬───────┬───────┬───────┬───────┐
-                        │   ·   │   ·   │   ·   │   ·   │   ·   │   │   ·   │   ·   │   ·   │   ·   │   ·   │
-                        └───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┘
-```
+![Layer 3 — Num](docs/layout/layer-3-num.png)
 
-### Layer 2 — Symbols (hold Backspace)
+![Layer 4 — Fn](docs/layout/layer-4-fn.png)
 
-```
-LEFT HALF                                                                           RIGHT HALF
-┌───────┬───────┬───────┬───────┬───────┬───────┐                                   ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │                                   │   ·   │   ·   │   ·   │   ·   │   ·   │   ·   │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   `   │   1   │   2   │   3   │   4   │   5   │                                   │   6   │   7   │   8   │   9   │   0   │   =   │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ~   │   !   │   @   │   #   │   $   │   %   │                                   │   ^   │   &   │   *   │   (   │   )   │   +   │
-├───────┼───────┼───────┼───────┼───────┼───────┼───────┬───────┐   ┌───────┬───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-│   |   │   \   │   :   │   ;   │   -   │   [   │   {   │   ·   │   │   ·   │   }   │   ]   │   _   │   ,   │   .   │   /   │   ?   │
-└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
-                        ┌───────┬───────┬───────┬───────┬───────┐   ┌───────┬───────┬───────┬───────┬───────┐
-                        │   ·   │   ·   │   ·   │   ·   │   ·   │   │   ·   │   ·   │   ·   │   ·   │   ·   │
-                        └───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┘
-```
-
-### Layer 3 — Fn, Window Management and System
-
-```
-LEFT HALF                                                                           RIGHT HALF
-┌───────┬───────┬───────┬───────┬───────┬───────┐                                   ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│ Boot  │ BTClr │  BT1  │  BT2  │  BT3  │Studio │                                   │  BT4  │  BT5  │USB/BLE│   ×   │   ×   │ Boot  │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ·   │ WS ⇄  │Focus ↑│Monitor│ Tiles │   ×   │                                   │  F1   │  F2   │  F3   │  F4   │   ×   │   ×   │
-├───────┼───────┼───────┼───────┼───────┼───────┤                                   ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ×   │Focus ←│Focus ↓│Focus →│ Full  │   ×   │                                   │  F5   │  F6   │  F7   │  F8   │   ×   │   ×   │
-├───────┼───────┼───────┼───────┼───────┼───────┼───────┬───────┐   ┌───────┬───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-│ Globe │   ×   │   ×   │ Accrd │   ×   │   ×   │   ×   │   ×   │   │   ×   │   ×   │  F9   │  F10  │  F11  │  F12  │   ×   │   ×   │
-└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┘
-                        ┌───────┬───────┬───────┬───────┬───────┐   ┌───────┬───────┬───────┬───────┬───────┐
-                        │   ·   │   ×   │   ×   │   ×   │ Caps  │   │  F24  │   ×   │   ×   │   ×   │   ×   │
-                        └───────┴───────┴───────┴───────┴───────┘   └───────┴───────┴───────┴───────┴───────┘
-```
-
-- The window keys send AeroSpace's Ctrl+Alt chords. W/A/S/D move focus, Q returns to
-  the previous workspace, E focuses the next monitor, R toggles tiles, C toggles
-  accordion and F toggles fullscreen.
 - **Boot** puts the half it sits on into the bootloader. The dongle has no key; double-tap
   its reset button.
-- **BT1–BT5**, **BTClr** and **USB/BLE** control the dongle's connection to the host.
+- **BT1–BT5**, **BT Clear** and **USB/BLE** control the dongle's connection to the host.
 - **Studio** unlocks [ZMK Studio](https://zmk.studio) on the dongle.
 - **Globe** is the raw macOS Globe/Fn key for emoji, dictation and manual chords.
-
-## AeroSpace
-
-Hold the Hyper/WM thumb and press any key to send it with Ctrl+Alt; add Shift to move
-instead of focus. With AeroSpace's bindings from `~/.nix/aerospace.nix`:
-
-| Hold WM thumb + | Action |
-|-----------------|--------|
-| `h` `j` `k` `l` | Focus (with Shift: move) in that direction |
-| `t` `z` `b` `a` `c` `m` `n` `1`–`4` | Go to (with Shift: send the window to) that workspace |
-| `Tab` | Previous workspace |
-| `o` | Next monitor (with Shift: send the window there) |
-| `/` `,` | Tiles or accordion layout |
-| `f` | Fullscreen (with Shift: toggle floating) |
-| `-` `=` | Shrink or grow the window |
-| `r` / `;` | Resize mode / service mode |
 
 ## Build
 
