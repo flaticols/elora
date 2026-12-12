@@ -50,15 +50,16 @@ An armed modifier releases after 3 s. Hyper's tap works the same way.
 
 ## Layout
 
-The diagrams come from [`docs/layout/elora-layout.skala`](docs/layout/elora-layout.skala);
-open it in [Skala](https://bjango.com/mac/skala/) and use *File → Build All* to re-export
-the PNGs.
+The diagrams are Sketch exports. Dots fall through to the layer below. Crosses disable a key.
 
 ![Layer 0 — QWERTY](docs/layout/layer-0-qwerty.png)
 
 ![Layer 1 — Nav](docs/layout/layer-1-nav.png)
 
-![Layer 2 — Symbols](docs/layout/layer-2-symbols.png)
+Hold Backspace for Symbols v2. The home row mirrors `{}`, `[]`, `()` and `<>` across
+the split. Type `:=`, `->`, `=>` and `!=` with alternating hands.
+
+![Layer 2 - Symbols v2](docs/layout/layer-2-symbols.png)
 
 ![Layer 3 — Num](docs/layout/layer-3-num.png)
 
@@ -66,8 +67,8 @@ the PNGs.
 
 - **Boot** puts the half it sits on into the bootloader. The dongle has no key; double-tap
   its reset button.
-- **BT1–BT5**, **BT Clear** and **USB/BLE** control the dongle's connection to the host.
-- **Studio** unlocks [ZMK Studio](https://zmk.studio) on the dongle.
+- **BT 0–4**, **BT clr** and **Output** control the dongle's connection to the host.
+- **Unlock** unlocks [ZMK Studio](https://zmk.studio) on the dongle.
 - **Globe** is the raw macOS Globe/Fn key for emoji, dictation and manual chords.
 
 ## Build
